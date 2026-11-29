@@ -18,9 +18,10 @@ LIBPOPS_REPO="${LIBPOPS_REPO:-https://github.com/cmatsuoka/libpops.git}"
 # The rename to libpops, the sound adjustments the panel is written
 # against, the adjustable high-pass of the cymbals and the external step
 # clock (pops_next_step, the sentinel tempo of (0, 0)) are upstream now.
-# 0.7.0 recalibrates the voices against reference recordings.
+# 0.7.0 recalibrates the voices against reference recordings; 0.7.1 makes
+# the per-sample path faster and adjusts the cowbell.
 # Update this deliberately: the API is still moving.
-LIBPOPS_COMMIT="${LIBPOPS_COMMIT:-1db8cb3e65712371ef8907282f472c253e925231}"
+LIBPOPS_COMMIT="${LIBPOPS_COMMIT:-51fa62a83829f54f2a26264f1e1d537556098370}"
 # The checkout of the library that carries the newest API.
 LIBPOPS_SIBLING="${LIBPOPS_SIBLING:-$ROOT/../minipops}"
 # The pristine sources the build is made from.
