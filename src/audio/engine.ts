@@ -84,18 +84,19 @@ function defaultSettings(): Settings {
   instrGain[12] = Q16 / 2;
   instrGain[13] = Q16 / 2;
   instrGain[14] = Q16 / 2;
-  // The cut-offs the engine comes up with: 5.5 kHz for both snares and
-  // 10 kHz for the hi-hat. The voices without a cut-off carry a zero.
+  // The cut-offs the engine comes up with: 3626 Hz for the snare 1,
+  // 2400 Hz for the snare 2 and 10 kHz for the hi-hat. The voices
+  // without a cut-off carry a zero.
   const instrCutoff = Array.from({ length: 15 }, () => 0);
-  instrCutoff[1] = 5500;
-  instrCutoff[2] = 5500;
+  instrCutoff[1] = 3626;
+  instrCutoff[2] = 2400;
   instrCutoff[8] = 10000;
-  // The high-passes the engine comes up with: 5.5 kHz for the two
-  // cymbals, the factory corner of their noise filter. The voices
-  // without a settable high-pass carry a zero.
+  // The high-passes the engine comes up with: 1800 Hz for cymbal 1 and
+  // 1400 Hz for cymbal 2, the factory corners of their noise filter. The
+  // voices without a settable high-pass carry a zero.
   const instrHighpass = Array.from({ length: 15 }, () => 0);
-  instrHighpass[INSTR_CYMBAL_1] = 5500;
-  instrHighpass[INSTR_CYMBAL_2] = 5500;
+  instrHighpass[INSTR_CYMBAL_1] = 1800;
+  instrHighpass[INSTR_CYMBAL_2] = 1400;
   return {
     tempo: 120,
     // Mid-position on the volume fader maps to panel value 2.0, which the

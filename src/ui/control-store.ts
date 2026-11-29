@@ -44,8 +44,13 @@ const STORAGE_KEY = 'poppy-web.controls.v2';
  * Version 7 is the decay that reaches every instrument and takes a
  * multiplier between a fifth and five times the factory decay: a decay
  * the positions of an older machine hold means something else.
+ *
+ * Version 8 recalibrates the voices of the engine: the factory decays,
+ * cut-offs and high-passes moved, and the high-pass of the cymbals
+ * reaches lower. A filter or a decay readout of an older machine means
+ * something else.
  */
-export const MEMORIES_VERSION = 7;
+export const MEMORIES_VERSION = 8;
 
 /** How long the controls have to stand still before they are written. */
 const WRITE_DELAY = 500;

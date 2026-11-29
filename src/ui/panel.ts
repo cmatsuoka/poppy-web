@@ -69,20 +69,20 @@ const Q16 = 65536;
  * length is the gate the rhythm holds open, so it has none to scale.
  */
 const FACTORY_DECAY_MS: Readonly<Record<number, number>> = {
-  [INSTR_BASS]: 200,
-  [INSTR_SNARE_1]: 400,
-  [INSTR_SNARE_2]: 80,
-  [INSTR_SMALL_BONGO]: 50,
-  [INSTR_LARGE_BONGO]: 50,
+  [INSTR_BASS]: 170,
+  [INSTR_SNARE_1]: 280,
+  [INSTR_SNARE_2]: 160,
+  [INSTR_SMALL_BONGO]: 35,
+  [INSTR_LARGE_BONGO]: 92,
   [INSTR_CONGA]: 250,
   [INSTR_COWBELL]: 50,
-  [INSTR_CLAVES]: 4,
-  [INSTR_HIHAT]: 20,
+  [INSTR_CLAVES]: 12,
+  [INSTR_HIHAT]: 40,
   [INSTR_RIMSHOT]: 1,
-  [INSTR_CYMBAL_1]: 200,
+  [INSTR_CYMBAL_1]: 720,
   [INSTR_CYMBAL_2]: 200,
-  [INSTR_TAMBORINE]: 80,
-  [INSTR_QUIJADA]: 300,
+  [INSTR_TAMBORINE]: 130,
+  [INSTR_QUIJADA]: 420,
 };
 
 /**
@@ -92,8 +92,8 @@ const FACTORY_DECAY_MS: Readonly<Record<number, number>> = {
  * high-pass.
  */
 const FACTORY_CUTOFF_HZ: Readonly<Record<number, number>> = {
-  [INSTR_SNARE_1]: 5500,
-  [INSTR_SNARE_2]: 5500,
+  [INSTR_SNARE_1]: 3626,
+  [INSTR_SNARE_2]: 2400,
   [INSTR_HIHAT]: 10000,
 };
 
@@ -106,8 +106,8 @@ const FACTORY_CUTOFF_HZ: Readonly<Record<number, number>> = {
  * is the tone control of their voice.
  */
 const FACTORY_HIGHPASS_HZ: Readonly<Record<number, number>> = {
-  [INSTR_CYMBAL_1]: 5500,
-  [INSTR_CYMBAL_2]: 5500,
+  [INSTR_CYMBAL_1]: 1800,
+  [INSTR_CYMBAL_2]: 1400,
 };
 
 /**
@@ -166,12 +166,12 @@ function cutoffBounds(instrument: number): { min: number; max: number } {
  * The range the high-pass of a voice takes.
  *
  * The engine clamps the corner of the high-pass to the range of the
- * voice: it never goes below 2 kHz, so the metallic voices stay out of
- * the low band, and it never goes above 5.5 kHz, the factory value,
- * which sits a hundred Hz below the fixed band-pass of the cymbals.
+ * voice: it never goes below 1.4 kHz, the lower factory corner of the
+ * two cymbals, and it never goes above 5.5 kHz, which stays well below
+ * the fixed band-pass of the cymbals.
  */
 function highpassBounds(instrument: number): { min: number; max: number } {
-  return { min: 2000, max: 5500 };
+  return { min: 1400, max: 5500 };
 }
 
 /**

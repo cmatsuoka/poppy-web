@@ -12,6 +12,7 @@
     "build": "npm run build:wasm && vite build",
     "preview": "vite preview",
     "test:glue": "bash scripts/test-glue.sh",
+    "test:engine-drift": "bash scripts/test-engine-drift.sh",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
